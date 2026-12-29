@@ -1,0 +1,1030 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/20/2026 10:04:07 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-DMS17S8"
+  DTS:CreatorName="DESKTOP-DMS17S8\arwaa"
+  DTS:DTSID="{9BED63FC-2209-4966-BBBC-62839A81711A}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="2057"
+  DTS:ObjectName="stgEmployees"
+  DTS:PackageType="5"
+  DTS:VersionBuild="13"
+  DTS:VersionGUID="{824EC238-678C-45C4-A6E1-D3733FE25786}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{575E5E54-0282-4939-8579-DF1B8990C0DA}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowCount">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{1A3600D8-A407-4849-9E0B-75C5FFFACDE0}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="StartDate">
+      <DTS:VariableValue
+        DTS:DataType="7">12/20/2026 10:09:41 PM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{DBA282A8-88C7-4CD2-8A17-7741E66C1DC4}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="TableName">
+      <DTS:VariableValue
+        DTS:DataType="8">stgEmployees</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Get StartDate stgEmployees"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{72178B48-A1D6-4B17-A63C-E3F264A7B05F}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Get StartDate stgEmployees"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{A9C3C226-F2EA-4BA0-B2E8-E4C37EEE73EE}"
+          SQLTask:SqlStatementSource="SELECT GETDATE() AS StartDate;"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::StartDate" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Load stgEmployees"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{E0A768F2-1281-4FB8-9B04-149EE039F6D1}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load stgEmployees"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load stgEmployees\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[dbo].[stgEmployees]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load stgEmployees\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="{A9C3C226-F2EA-4BA0-B2E8-E4C37EEE73EE}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SSIS_DB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[emp_id]"
+                      cachedDataType="i4"
+                      cachedName="emp_id"
+                      externalMetadataColumnId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[emp_id]"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].Columns[emp_id]" />
+                    <inputColumn
+                      refId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[First_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="First_Name"
+                      externalMetadataColumnId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[First_Name]"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].Columns[First_Name]" />
+                    <inputColumn
+                      refId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Last_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Last_Name"
+                      externalMetadataColumnId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Last_Name]"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].Columns[Last_Name]" />
+                    <inputColumn
+                      refId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Job_Title]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Job_Title"
+                      externalMetadataColumnId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Job_Title]"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].Columns[Job_Title]" />
+                    <inputColumn
+                      refId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Phone_Number]"
+                      cachedDataType="wstr"
+                      cachedLength="25"
+                      cachedName="Phone_Number"
+                      externalMetadataColumnId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Phone_Number]"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].Columns[Phone_Number]" />
+                    <inputColumn
+                      refId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Email_Address]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Email_Address"
+                      externalMetadataColumnId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Email_Address]"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].Columns[Email_Address]" />
+                    <inputColumn
+                      refId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Territory_Name]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="Territory_Name"
+                      externalMetadataColumnId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Territory_Name]"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].Columns[Territory_Name]" />
+                    <inputColumn
+                      refId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[isEngineer]"
+                      cachedDataType="bool"
+                      cachedName="isEngineer"
+                      externalMetadataColumnId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[isEngineer]"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].Columns[isEngineer]" />
+                    <inputColumn
+                      refId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[isActive]"
+                      cachedDataType="bool"
+                      cachedName="isActive"
+                      externalMetadataColumnId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[isActive]"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].Columns[isActive]" />
+                    <inputColumn
+                      refId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[UpdateDate]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="UpdateDate"
+                      externalMetadataColumnId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UpdateDate]"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].Columns[UpdateDate]" />
+                    <inputColumn
+                      refId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[HireDate]"
+                      cachedDataType="wstr"
+                      cachedLength="10"
+                      cachedName="HireDate"
+                      externalMetadataColumnId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Hire_Date]"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].Columns[HireDate]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[emp_id]"
+                      dataType="i4"
+                      name="emp_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[First_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="First_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Last_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Last_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Job_Title]"
+                      dataType="wstr"
+                      length="50"
+                      name="Job_Title" />
+                    <externalMetadataColumn
+                      refId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Hire_Date]"
+                      dataType="wstr"
+                      length="10"
+                      name="Hire_Date" />
+                    <externalMetadataColumn
+                      refId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Phone_Number]"
+                      dataType="wstr"
+                      length="25"
+                      name="Phone_Number" />
+                    <externalMetadataColumn
+                      refId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Email_Address]"
+                      dataType="wstr"
+                      length="50"
+                      name="Email_Address" />
+                    <externalMetadataColumn
+                      refId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Territory_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Territory_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[isEngineer]"
+                      dataType="bool"
+                      name="isEngineer" />
+                    <externalMetadataColumn
+                      refId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[isActive]"
+                      dataType="bool"
+                      name="isActive" />
+                    <externalMetadataColumn
+                      refId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[UpdateDate]"
+                      dataType="dbTimeStamp"
+                      name="UpdateDate" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load stgEmployees\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load stgEmployees\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load stgEmployees\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load stgEmployees\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load stgEmployees\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load stgEmployees\OLE DB Source"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="OLE DB Source"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT
+    BusinessEntityID AS emp_id,
+    FirstName        AS First_Name,
+    LastName         AS Last_Name,
+    JobTitle         AS Job_Title,
+    HireDate,
+    PhoneNumber      AS Phone_Number,
+    EmailAddress     AS Email_Address,
+    TerritoryName    AS Territory_Name,
+    CAST(CASE WHEN JobTitle LIKE '%Engineer%' THEN 1 ELSE 0 END AS bit) AS isEngineer,
+    CAST(CurrentFlag AS bit) AS isActive,
+    ModifiedDate     AS UpdateDate
+FROM dbo.mrrEmployees;</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load stgEmployees\OLE DB Source.Connections[OleDbConnection]"
+                  connectionManagerID="{A9C3C226-F2EA-4BA0-B2E8-E4C37EEE73EE}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[CM_SSIS_DB]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].Columns[emp_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[emp_id]"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].Columns[emp_id]"
+                      name="emp_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].Columns[First_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[First_Name]"
+                      length="50"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].Columns[First_Name]"
+                      name="First_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].Columns[Last_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Last_Name]"
+                      length="50"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].Columns[Last_Name]"
+                      name="Last_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].Columns[Job_Title]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Job_Title]"
+                      length="50"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].Columns[Job_Title]"
+                      name="Job_Title"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].Columns[HireDate]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[HireDate]"
+                      length="10"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].Columns[HireDate]"
+                      name="HireDate"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].Columns[Phone_Number]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Phone_Number]"
+                      length="25"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].Columns[Phone_Number]"
+                      name="Phone_Number"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].Columns[Email_Address]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Email_Address]"
+                      length="50"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].Columns[Email_Address]"
+                      name="Email_Address"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].Columns[Territory_Name]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Territory_Name]"
+                      length="50"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].Columns[Territory_Name]"
+                      name="Territory_Name"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].Columns[isEngineer]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[isEngineer]"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].Columns[isEngineer]"
+                      name="isEngineer"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].Columns[isActive]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[isActive]"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].Columns[isActive]"
+                      name="isActive"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].Columns[UpdateDate]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[UpdateDate]"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].Columns[UpdateDate]"
+                      name="UpdateDate"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[emp_id]"
+                      dataType="i4"
+                      name="emp_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[First_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="First_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Last_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Last_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Job_Title]"
+                      dataType="wstr"
+                      length="50"
+                      name="Job_Title" />
+                    <externalMetadataColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[HireDate]"
+                      dataType="wstr"
+                      length="10"
+                      name="HireDate" />
+                    <externalMetadataColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Phone_Number]"
+                      dataType="wstr"
+                      length="25"
+                      name="Phone_Number" />
+                    <externalMetadataColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Email_Address]"
+                      dataType="wstr"
+                      length="50"
+                      name="Email_Address" />
+                    <externalMetadataColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[Territory_Name]"
+                      dataType="wstr"
+                      length="50"
+                      name="Territory_Name" />
+                    <externalMetadataColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[isEngineer]"
+                      dataType="bool"
+                      name="isEngineer" />
+                    <externalMetadataColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[isActive]"
+                      dataType="bool"
+                      name="isActive" />
+                    <externalMetadataColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output].ExternalColumns[UpdateDate]"
+                      dataType="dbTimeStamp"
+                      name="UpdateDate" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[emp_id]"
+                      dataType="i4"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[emp_id]"
+                      name="emp_id" />
+                    <outputColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[First_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[First_Name]"
+                      name="First_Name" />
+                    <outputColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Last_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Last_Name]"
+                      name="Last_Name" />
+                    <outputColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Job_Title]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Job_Title]"
+                      name="Job_Title" />
+                    <outputColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[HireDate]"
+                      dataType="wstr"
+                      length="10"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[HireDate]"
+                      name="HireDate" />
+                    <outputColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Phone_Number]"
+                      dataType="wstr"
+                      length="25"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Phone_Number]"
+                      name="Phone_Number" />
+                    <outputColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Email_Address]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Email_Address]"
+                      name="Email_Address" />
+                    <outputColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Territory_Name]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[Territory_Name]"
+                      name="Territory_Name" />
+                    <outputColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[isEngineer]"
+                      dataType="bool"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[isEngineer]"
+                      name="isEngineer" />
+                    <outputColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[isActive]"
+                      dataType="bool"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[isActive]"
+                      name="isActive" />
+                    <outputColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[UpdateDate]"
+                      dataType="dbTimeStamp"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[UpdateDate]"
+                      name="UpdateDate" />
+                    <outputColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load stgEmployees\Row Count"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+              name="Row Count">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::RowCount</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Load stgEmployees\Row Count.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load stgEmployees\Row Count.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\Load stgEmployees\Row Count.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load stgEmployees.Paths[OLE DB Source Output]"
+              endId="Package\Load stgEmployees\Row Count.Inputs[Row Count Input 1]"
+              name="OLE DB Source Output"
+              startId="Package\Load stgEmployees\OLE DB Source.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\Load stgEmployees.Paths[Row Count Output 1]"
+              endId="Package\Load stgEmployees\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Row Count Output 1"
+              startId="Package\Load stgEmployees\Row Count.Outputs[Row Count Output 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Log stgEmployees"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{2AFAC003-92E5-42DB-A82A-4D855E0D9E50}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Log stgEmployees"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{A9C3C226-F2EA-4BA0-B2E8-E4C37EEE73EE}"
+          SQLTask:SqlStatementSource="INSERT INTO dbo.TransferTable&#xA;&#x9;(PackageName, TableName, Start_Date, End_Date, [Count])&#xA;VALUES&#xA;&#x9;(?, ?, ?, GETDATE(), ?);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="130"
+            SQLTask:ParameterSize="100" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::TableName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="130"
+            SQLTask:ParameterSize="100" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="User::StartDate"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="User::RowCount"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Set TableName stgEmployees"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{8C619B82-0F2D-400F-92D4-3E04DB52334D}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Set TableName stgEmployees"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{A9C3C226-F2EA-4BA0-B2E8-E4C37EEE73EE}"
+          SQLTask:SqlStatementSource="SELECT 'stgEmployees' AS TableName;"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::TableName" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate stgEmployees"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{25AE0EC2-751B-4058-9EFE-20B444158CF4}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate stgEmployees"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{A9C3C226-F2EA-4BA0-B2E8-E4C37EEE73EE}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE dbo.stgEmployees;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{60167BAA-3832-42FA-B96E-E21B43AE2791}"
+      DTS:From="Package\Set TableName stgEmployees"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Truncate stgEmployees" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{0EFC9B58-1FE5-4659-AF67-8DFD9300EDD7}"
+      DTS:From="Package\Truncate stgEmployees"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Get StartDate stgEmployees" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{CC87431A-2DFE-4498-97DB-D1F930E10891}"
+      DTS:From="Package\Get StartDate stgEmployees"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Load stgEmployees" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{FE7F8FC6-5539-4D74-B0EC-2CF0066B52CF}"
+      DTS:From="Package\Load stgEmployees"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Log stgEmployees" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="176,42"
+          Id="Package\Load stgEmployees"
+          TopLeft="32,78" />
+        <NodeLayout
+          Size="218,42"
+          Id="Package\Get StartDate stgEmployees"
+          TopLeft="506,13" />
+        <NodeLayout
+          Size="169,42"
+          Id="Package\Log stgEmployees"
+          TopLeft="244,80" />
+        <NodeLayout
+          Size="227,42"
+          Id="Package\Set TableName stgEmployees"
+          TopLeft="10,12" />
+        <NodeLayout
+          Size="194,42"
+          Id="Package\Truncate stgEmployees"
+          TopLeft="278,14" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="237,34">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="41,0"
+              Start="0,0"
+              End="33.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="33.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="472,34.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="34,0"
+              Start="0,0"
+              End="26.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="26.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="615,55">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-495,23"
+              Start="0,0"
+              End="-495,15.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,7.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,7.5"
+                    Point2="0,11.5"
+                    Point3="-4,11.5" />
+                  <mssgle:LineSegment
+                    End="-491,11.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-491,11.5"
+                    Point2="-495,11.5"
+                    Point3="-495,15.5" />
+                  <mssgle:LineSegment
+                    End="-495,15.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="208,100">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="36,0"
+              Start="0,0"
+              End="28.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="28.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load stgEmployees">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="157,42"
+          Id="Package\Load stgEmployees\OLE DB Source"
+          TopLeft="14,19" />
+        <NodeLayout
+          Size="133,42"
+          Id="Package\Load stgEmployees\Row Count"
+          TopLeft="217,56" />
+        <EdgeLayout
+          Id="Package\Load stgEmployees.Paths[OLE DB Source Output]"
+          TopLeft="171,40">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="46,37"
+              Start="0,0"
+              End="38.5,37">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="19,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="19,0"
+                    Point2="23,0"
+                    Point3="23,4" />
+                  <mssgle:LineSegment
+                    End="23,33" />
+                  <mssgle:CubicBezierSegment
+                    Point1="23,33"
+                    Point2="23,37"
+                    Point3="27,37" />
+                  <mssgle:LineSegment
+                    End="38.5,37" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="177,42"
+          Id="Package\Load stgEmployees\OLE DB Destination"
+          TopLeft="308,111" />
+        <EdgeLayout
+          Id="Package\Load stgEmployees.Paths[Row Count Output 1]"
+          TopLeft="350,77">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="46.5,34"
+              Start="0,0"
+              End="46.5,26.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="42.5,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="42.5,0"
+                    Point2="46.5,0"
+                    Point3="46.5,4" />
+                  <mssgle:LineSegment
+                    End="46.5,26.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load stgEmployees\OLE DB Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load stgEmployees\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

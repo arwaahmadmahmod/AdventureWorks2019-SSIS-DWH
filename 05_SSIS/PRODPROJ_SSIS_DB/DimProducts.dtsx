@@ -1,0 +1,458 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/24/2026 4:14:17 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-DMS17S8"
+  DTS:CreatorName="DESKTOP-DMS17S8\arwaa"
+  DTS:DTSID="{818C5432-A56D-465B-AEE6-EF6FC31E8241}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="2057"
+  DTS:ObjectName="DimProducts"
+  DTS:PackageType="5"
+  DTS:VersionBuild="14"
+  DTS:VersionGUID="{DF79CE7A-CA10-4E4C-89E2-45B692B78589}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{FA5B1297-812C-4B10-953C-C22C8F4A95B8}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="RowCount">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{35C8BB44-BB52-4D3C-81C7-8DCFC7D07995}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="StartDate">
+      <DTS:VariableValue
+        DTS:DataType="7">12/24/2026 4:26:51 PM</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{CEA083F8-A695-483D-8724-97C777C4611B}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="TableName">
+      <DTS:VariableValue
+        DTS:DataType="8">DimProducts</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Get RowCount DimProducts"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{A30A9136-CD4C-4E7D-88A3-4C50AFDF1A9B}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Get RowCount DimProducts"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{A9C3C226-F2EA-4BA0-B2E8-E4C37EEE73EE}"
+          SQLTask:SqlStatementSource="SELECT COUNT(*) AS Cnt FROM dbo.DimProducts;"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::RowCount" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Get StartDate DimProducts"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{9F2C6BAE-22B6-4868-8F6F-11F65020D550}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Get StartDate DimProducts"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{A9C3C226-F2EA-4BA0-B2E8-E4C37EEE73EE}"
+          SQLTask:SqlStatementSource="SELECT GETDATE() AS StartDate;"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::StartDate" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Handle Deleted Products"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{DFBF8B8F-5E6C-4A76-AF3E-8243D2908255}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Handle Deleted Products"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{A9C3C226-F2EA-4BA0-B2E8-E4C37EEE73EE}"
+          SQLTask:SqlStatementSource="IF EXISTS (SELECT 1 FROM dbo.stgProducts)&#xA;BEGIN&#xA;    UPDATE d&#xA;    SET d.isActive   = 0,&#xA;        d.UpdateDate = (SELECT MAX(UpdateDate) FROM dbo.stgProducts)&#xA;    FROM dbo.DimProducts d&#xA;    WHERE NOT EXISTS (&#xA;        SELECT 1 FROM dbo.stgProducts s&#xA;        WHERE s.productID = d.productID&#xA;    )&#xA;    AND d.isActive = 1;&#xA;&#xA;    UPDATE h&#xA;    SET h.End_Date = (SELECT MAX(UpdateDate) FROM dbo.stgProducts)&#xA;    FROM dbo.DimProductsHistory h&#xA;    WHERE h.End_Date IS NULL&#xA;      AND NOT EXISTS (&#xA;          SELECT 1 FROM dbo.stgProducts s&#xA;          WHERE s.productID = h.productID&#xA;      );&#xA;END;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Log DimProducts"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{fc2c6834-5b46-40fe-9c06-50e52ae8dec7}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Log DimProducts"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{A9C3C226-F2EA-4BA0-B2E8-E4C37EEE73EE}"
+          SQLTask:SqlStatementSource="INSERT INTO dbo.TransferTable&#xA;    (PackageName, TableName, Start_Date, End_Date, [Count])&#xA;VALUES&#xA;    (?, ?, ?, GETDATE(), ?);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="System::PackageName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="130"
+            SQLTask:ParameterSize="100" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::TableName"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="130"
+            SQLTask:ParameterSize="100" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="User::StartDate"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="7"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="3"
+            SQLTask:DtsVariableName="User::RowCount"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Set TableName DimProducts"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{46E71909-AEBC-4279-B582-2E9CD8D3ECC4}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Set TableName DimProducts"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{A9C3C226-F2EA-4BA0-B2E8-E4C37EEE73EE}"
+          SQLTask:SqlStatementSource="SELECT 'DimProducts' AS TableName;"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::TableName" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Update DimProductsHistory"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{9E23CCD3-B815-4D65-A60C-C0CDFF1E8425}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Update DimProductsHistory"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{A9C3C226-F2EA-4BA0-B2E8-E4C37EEE73EE}"
+          SQLTask:SqlStatementSource="UPDATE h&#xA;SET h.End_Date = s.UpdateDate&#xA;FROM dbo.DimProductsHistory h&#xA;JOIN dbo.stgProducts s&#xA;    ON s.productID = h.productID&#xA;WHERE h.End_Date IS NULL&#xA;  AND (&#xA;         ISNULL(h.Product_Name, N'')      &lt;&gt; ISNULL(s.Product_Name, N'')&#xA;      OR ISNULL(h.Sub_Category_Name, N'') &lt;&gt; ISNULL(s.Sub_Category_Name, N'')&#xA;      OR ISNULL(h.Category_Name, N'')     &lt;&gt; ISNULL(s.Category_Name, N'')&#xA;  );&#xA;&#xA;INSERT INTO dbo.DimProductsHistory&#xA;    (productID, Product_Name, Sub_Category_Name, Category_Name, Insert_Date, End_Date)&#xA;SELECT&#xA;    s.productID,&#xA;    s.Product_Name,&#xA;    s.Sub_Category_Name,&#xA;    s.Category_Name,&#xA;    DATEADD(MILLISECOND, 3, s.UpdateDate),&#xA;    NULL&#xA;FROM dbo.stgProducts s&#xA;WHERE NOT EXISTS (&#xA;    SELECT 1 FROM dbo.DimProductsHistory h&#xA;    WHERE h.productID = s.productID&#xA;      AND h.End_Date IS NULL&#xA;      AND ISNULL(h.Product_Name, N'')      = ISNULL(s.Product_Name, N'')&#xA;      AND ISNULL(h.Sub_Category_Name, N'') = ISNULL(s.Sub_Category_Name, N'')&#xA;      AND ISNULL(h.Category_Name, N'')     = ISNULL(s.Category_Name, N'')&#xA;);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Upsert DimProducts"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{36F30B0A-8974-4EBE-A98E-8D5CF9B7AF7D}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Upsert DimProducts"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{A9C3C226-F2EA-4BA0-B2E8-E4C37EEE73EE}"
+          SQLTask:SqlStatementSource="MERGE dbo.DimProducts AS T&#xA;USING dbo.stgProducts AS S&#xA;    ON T.productID = S.productID&#xA;&#xA;WHEN MATCHED AND (&#xA;       ISNULL(T.Product_Name, N'')       &lt;&gt; ISNULL(S.Product_Name, N'')&#xA;    OR ISNULL(T.Sub_Category_Name, N'')  &lt;&gt; ISNULL(S.Sub_Category_Name, N'')&#xA;    OR ISNULL(T.Category_Name, N'')      &lt;&gt; ISNULL(S.Category_Name, N'')&#xA;    OR ISNULL(T.isActive, 0)             &lt;&gt; ISNULL(S.isActive, 0)&#xA;) THEN&#xA;    UPDATE SET&#xA;        T.Product_Name      = S.Product_Name,&#xA;        T.Sub_Category_Name = S.Sub_Category_Name,&#xA;        T.Category_Name     = S.Category_Name,&#xA;        T.isActive          = S.isActive,&#xA;        T.UpdateDate        = S.UpdateDate&#xA;&#xA;WHEN NOT MATCHED BY TARGET THEN&#xA;    INSERT (productID, Product_Name, Sub_Category_Name, Category_Name, UpdateDate, isActive)&#xA;    VALUES (S.productID, S.Product_Name, S.Sub_Category_Name, S.Category_Name, S.UpdateDate, S.isActive);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{5639C195-5077-4E6E-B971-1B456064E9B4}"
+      DTS:From="Package\Set TableName DimProducts"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Get StartDate DimProducts" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{7F07BFDA-2EEA-45FE-A624-212D41248481}"
+      DTS:From="Package\Get StartDate DimProducts"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1"
+      DTS:To="Package\Handle Deleted Products" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{655B3AEC-4801-4B47-A769-F027A51A8B13}"
+      DTS:From="Package\Handle Deleted Products"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 2"
+      DTS:To="Package\Upsert DimProducts" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{2A4D20C0-C5B3-448F-89D3-ABA43C6E5590}"
+      DTS:From="Package\Upsert DimProducts"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 3"
+      DTS:To="Package\Update DimProductsHistory" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{84105D8A-2EFA-49F0-89BF-B711EB5E046D}"
+      DTS:From="Package\Update DimProductsHistory"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 4"
+      DTS:To="Package\Get RowCount DimProducts" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 5]"
+      DTS:CreationName=""
+      DTS:DTSID="{2C4DDB1F-310F-4585-891D-2495A1EEB8C7}"
+      DTS:From="Package\Get RowCount DimProducts"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 5"
+      DTS:To="Package\Log DimProducts" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="217,42"
+          Id="Package\Get RowCount DimProducts"
+          TopLeft="22,148" />
+        <NodeLayout
+          Size="212,42"
+          Id="Package\Get StartDate DimProducts"
+          TopLeft="282,13" />
+        <NodeLayout
+          Size="201,42"
+          Id="Package\Handle Deleted Products"
+          TopLeft="19,80" />
+        <NodeLayout
+          Size="163,42"
+          Id="Package\Log DimProducts"
+          TopLeft="273,149" />
+        <NodeLayout
+          Size="221,42"
+          Id="Package\Set TableName DimProducts"
+          TopLeft="14,12" />
+        <NodeLayout
+          Size="215,42"
+          Id="Package\Update DimProductsHistory"
+          TopLeft="474,81" />
+        <NodeLayout
+          Size="177,42"
+          Id="Package\Upsert DimProducts"
+          TopLeft="263,80" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="235,33.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="47,0"
+              Start="0,0"
+              End="39.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="39.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1]"
+          TopLeft="388,55">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-268.5,25"
+              Start="0,0"
+              End="-268.5,17.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,8.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,8.5"
+                    Point2="0,12.5"
+                    Point3="-4,12.5" />
+                  <mssgle:LineSegment
+                    End="-264.5,12.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-264.5,12.5"
+                    Point2="-268.5,12.5"
+                    Point3="-268.5,16.5" />
+                  <mssgle:LineSegment
+                    End="-268.5,17.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 2]"
+          TopLeft="220,101">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="43,0"
+              Start="0,0"
+              End="35.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="35.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 3]"
+          TopLeft="440,101.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="34,0"
+              Start="0,0"
+              End="26.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="26.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 4]"
+          TopLeft="581.5,123">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-451,25"
+              Start="0,0"
+              End="-451,17.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,8.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,8.5"
+                    Point2="0,12.5"
+                    Point3="-4,12.5" />
+                  <mssgle:LineSegment
+                    End="-447,12.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-447,12.5"
+                    Point2="-451,12.5"
+                    Point3="-451,16.5" />
+                  <mssgle:LineSegment
+                    End="-451,17.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 5]"
+          TopLeft="239,169.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="34,0"
+              Start="0,0"
+              End="26.5,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="26.5,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

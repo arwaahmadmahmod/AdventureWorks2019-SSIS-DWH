@@ -1,0 +1,12 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="CM_SSIS_DB"
+  DTS:DTSID="{A9C3C226-F2EA-4BA0-B2E8-E4C37EEE73EE}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=.\DEV2025;Initial Catalog=SSIS_DB;Provider=SQLOLEDB.1;Integrated Security=SSPI;Application Name=SSIS-mrrRetailFiles-{A9C3C226-F2EA-4BA0-B2E8-E4C37EEE73EE}.\DEV2025.SSIS_DB;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

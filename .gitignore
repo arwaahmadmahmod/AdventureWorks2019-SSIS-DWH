@@ -1,0 +1,12 @@
+# Defensive exclusions (this upload folder is already curated)
+06_Docs/
+*.pdf
+*.html
+*.bak
+**/bin/
+**/obj/
+*.dtproj.user
+*.user
+*.suo
+.vs/
+02_CSV_Input/Archive/
